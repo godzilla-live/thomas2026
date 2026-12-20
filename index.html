@@ -8,12 +8,12 @@
 <style>
 :root{--green:#1ed760;--pink:#f5a0a8;--orange:#ff7a3d;--purple:#a875ff;--blue:#5d9dff;--ink:#101010}
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;background:#101010;color:#fff;font-family:Arial,Helvetica,sans-serif;overflow:hidden}
+html,body{margin:0;width:100%;min-height:100%;background:#101010;color:#fff;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden;overflow-y:auto}
 body{overscroll-behavior:none}
-#app{height:100dvh;min-height:100%;position:relative;overflow:hidden;background:#101010}
-.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(26px,7vw,54px) clamp(24px,7vw,42px) calc(64px + env(safe-area-inset-bottom));opacity:0;transform:translateX(8%);pointer-events:none;transition:opacity .42s ease,transform .55s cubic-bezier(.2,.75,.2,1);overflow:hidden}
-.slide.active{opacity:1;transform:translateX(0);pointer-events:auto}
-.slide.exit-left{opacity:0;transform:translateX(-8%)}
+#app{min-height:100dvh;position:relative;overflow:visible;background:#101010}
+.slide{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:clamp(38px,9vw,70px) clamp(24px,7vw,42px) calc(56px + env(safe-area-inset-bottom));overflow:hidden}
+.slide.active{opacity:1}
+.slide.exit-left{opacity:1}
 .kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;opacity:.78;margin-bottom:18px}
 h1,h2,p{margin:0}
 h1{font-size:clamp(48px,13vw,88px);line-height:.88;letter-spacing:-.075em;font-weight:950;text-transform:uppercase}
@@ -38,13 +38,12 @@ p{font-size:clamp(17px,4.5vw,22px);line-height:1.24;font-weight:650;margin-top:1
 @keyframes grow{to{width:var(--w)}}
 .godzilla-mark{position:absolute;right:-18px;bottom:12%;width:34vw;max-width:180px;opacity:.14;pointer-events:none}
 .godzilla-mark svg{width:100%;height:auto;fill:currentColor}
-.footer{position:absolute;left:24px;right:24px;bottom:calc(17px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;z-index:20}
+.footer{position:fixed;left:18px;right:18px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;z-index:20;mix-blend-mode:difference}
 .progress{display:flex;gap:4px;flex:1}
 .progress i{height:3px;flex:1;border-radius:5px;background:#ffffff35;overflow:hidden}
 .progress i.on{background:#fff}
 .count{font-size:10px;font-weight:800;letter-spacing:.1em;opacity:.75;min-width:34px;text-align:right}
-.nav{position:absolute;inset:0;display:flex;z-index:5;pointer-events:none}
-.nav button{pointer-events:auto;border:0;background:transparent;color:transparent;width:50%;height:100%;cursor:pointer}
+.nav{display:none}
 .controls{position:absolute;right:20px;top:calc(14px + env(safe-area-inset-top));z-index:30;display:flex;gap:8px}
 .controls button{background:#ffffff18;color:white;border:1px solid #ffffff28;border-radius:50%;width:35px;height:35px;font-size:14px}
 .cover-stamp{font-size:clamp(12px,3vw,15px);font-weight:900;letter-spacing:.16em;margin-top:25px}
@@ -74,47 +73,45 @@ p{font-size:clamp(17px,4.5vw,22px);line-height:1.24;font-weight:650;margin-top:1
   <div class="controls"><button id="sound" aria-label="Toggle sound" title="Sound off">♪</button><button id="restart" aria-label="Restart">↺</button></div>
   <main id="slides">
     <section class="slide active bg-green">
-      <div class="kicker">The Groove Inquiry Board proudly presents</div>
+      <div class="kicker">A personal presentation by Ollie</div>
       <h1>THOMAS<br>WRAPPED<br><span style="color:#fff">2026</span></h1>
       <p>Your year was a movie. Unfortunately, you were also the director.</p>
-      <div class="cover-stamp">A YEAR IN VOLUME, VIBES & MONSTERS</div>
-      <div class="tag">Swipe to begin →</div>
+      <div class="cover-stamp">A PERSONAL RECAP · NOT SPONSORED BY SPOTIFY</div>
+      <div class="tag">Scroll to begin ↓</div>
       <div class="godzilla-mark"><svg viewBox="0 0 180 190"><path d="M25 190 34 110 18 91 40 84 50 52 67 67 77 25 91 57 111 16 118 67 145 46 139 91 164 107 145 123 151 190Z"/></svg></div>
     </section>
 
     <section class="slide bg-pink">
-      <div class="kicker">Your year in listening</div>
-      <div class="big-number">40,420</div>
-      <h2>MINUTES<br>LISTENED.</h2>
-      <p>That's about 28 straight days of music.</p>
-      <p class="small">You spent nearly a month listening to music. Somehow, you still found time to talk over everyone.</p>
-      <div class="tag">Top 0.001% of people who have a comment</div>
+      <div class="kicker">The Thomas experience · 2026</div>
+      <h1>ONE MAN.<br>SEVERAL<br>VOLUMES.</h1>
+      <p>Some people enter a room. Thomas makes an entrance, delivers three references, starts a side conversation, and somehow becomes the host.</p>
+      <div class="tag">Presence: impossible to ignore</div>
     </section>
 
     <section class="slide" style="background:#202a72">
-      <div class="kicker">Your top artists</div>
-      <h2 class="green">THE<br>SOUNDTRACK<br>OF THOMAS.</h2>
+      <div class="kicker">Your professional era</div>
+      <h2 class="green">THE<br>INVENTORY<br>WAS VAST.</h2>
       <div class="artist-list">
-        <div class="artist"><span>01 / #1</span>Chase USA</div>
-        <div class="artist"><span>02 / #2</span>Gorillaz</div>
-        <div class="artist"><span>03 / #3</span>Bad Bunny</div>
-        <div class="artist"><span>04 / #4</span>EsDeeKid</div>
-        <div class="artist"><span>05 / #5</span>Daft Punk</div>
+        <div class="artist"><span>ITEM 001</span>Trading cards</div>
+        <div class="artist"><span>ITEM 002</span>Umbrellas</div>
+        <div class="artist"><span>ITEM 003</span>Who knows</div>
+        <div class="artist"><span>ITEM 004</span>More stuff</div>
       </div>
-      <p class="small">A playlist curated by a man whose brain has 37 tabs open, and at least 12 are movie references.</p>
+      <p class="small">A career that began with collectibles and evolved into the world's least predictable online department store.</p>
+      <div class="tag">If it can be shipped, it can be streamed</div>
     </section>
 
     <section class="slide bg-orange">
-      <div class="kicker">Your top tracks</div>
-      <h2>THE<br>ROTATION.</h2>
+      <div class="kicker">A completely unofficial performance report</div>
+      <h2>THE NUMBERS<br>ARE MADE UP.</h2>
       <div class="track-list">
-        <div class="track"><b>01</b> COWBOY BEBOP…</div>
-        <div class="track"><b>02</b> 4 Raws</div>
-        <div class="track"><b>03</b> NUEVAYoL</div>
-        <div class="track"><b>04</b> SET YOU FREE</div>
-        <div class="track"><b>05</b> WE ON GO</div>
+        <div class="track"><b>01</b> 8,412 items enthusiastically presented</div>
+        <div class="track"><b>02</b> 36 umbrellas moved</div>
+        <div class="track"><b>03</b> 714 trading cards discussed</div>
+        <div class="track"><b>04</b> 2,906 viewers briefly confused</div>
+        <div class="track"><b>05</b> 0 official explanations to friends</div>
       </div>
-      <p class="small">Top genre: Pop Rap. Top personality: supporting character who keeps interrupting the scene.</p>
+      <p class="small">All figures are fictional. The mystery, unfortunately, is real.</p>
     </section>
 
     <section class="slide" style="background:#6035a0">
@@ -135,16 +132,16 @@ p{font-size:clamp(17px,4.5vw,22px);line-height:1.24;font-weight:650;margin-top:1
 
     <section class="slide bg-blue">
       <div class="kicker">Your professional identity</div>
-      <h1>CLASSIFIED<br>OPERATIONS.</h1>
-      <p>It took your closest friends approximately 18 months to figure out what you did for work.</p>
+      <h1>THE SLOWEST<br>REVEAL IN<br>HISTORY.</h1>
+      <p>We didn't get a job announcement. We got a slow trickle of clues, pieced together by the friend group like an extremely low-stakes investigation.</p>
       <div class="dossier">
         SUBJECT: THOMAS<br>
-        OCCUPATION: <span class="redact">UNKNOWN</span><br>
-        KNOWN INVENTORY: TRADING CARDS / UMBRELLAS / ???<br>
-        CLEARANCE: FRIENDS NOT AUTHORIZED<br>
-        STATUS: STILL SELLING SOMETHING
+        OCCUPATION: LIVESTREAM SELLER (ALLEGEDLY)<br>
+        DISCOVERY METHOD: FRIENDS CONNECTING DOTS<br>
+        OFFICIAL CONFIRMATION: STILL PENDING<br>
+        TRANSPARENCY LEVEL: MYSTERIOUS
       </div>
-      <p class="small">The only thing more mysterious than the inventory was the business model.</p>
+      <p class="small">You have told us less about your job than most people tell us about their dentist appointment.</p>
     </section>
 
     <section class="slide bg-purple">
@@ -164,11 +161,20 @@ p{font-size:clamp(17px,4.5vw,22px);line-height:1.24;font-weight:650;margin-top:1
     </section>
 
     <section class="slide bg-pink">
-      <div class="kicker">Your social calendar</div>
-      <h1>HOST.<br>DANCE.<br>REPEAT.</h1>
-      <p>Bars, dance floors, and hosting the annual Fourth of July pool party at your parents' house.</p>
-      <p class="small">Some people have a social life. Thomas has a recurring event series with a home venue and an enthusiastic creative director.</p>
-      <div class="tag">Summer festival department: Thomas</div>
+      <div class="kicker">Your social calendar · house rules apply</div>
+      <h1>WELCOME<br>TO THE<br>PARENTS'<br>ESTATE.</h1>
+      <p>Annual Fourth of July pool party. Great vibes. Strong hosting. Absolutely no messing anything up.</p>
+      <p class="small">The house is a venue, not a demolition site. Please respect the property, the furniture, and the highly specific rules of the Thomas family hospitality operation.</p>
+      <div class="tag">Pool party · zero property damage policy</div>
+    </section>
+
+    <section class="slide" style="background:#164d42">
+      <div class="kicker">A flashback from the archives</div>
+      <h2 class="green">THE FIRST<br>THOMAS<br>HOUSE PARTY.</h2>
+      <p>Starring Thomas as the host. Sean and Ollie as the cleanup crew.</p>
+      <p class="quote">One party. One entire house. An unreasonable amount of mopping.</p>
+      <p class="small">The guests went home. The floor remained. Sean and Ollie were apparently hired as the closing maintenance team without being consulted.</p>
+      <div class="tag">Never forget the mop incident</div>
     </section>
 
     <section class="slide" style="background:#164d42">
@@ -211,29 +217,24 @@ p{font-size:clamp(17px,4.5vw,22px);line-height:1.24;font-weight:650;margin-top:1
       <p class="small" style="position:relative;z-index:3;margin-top:auto">THANKS FOR LISTENING.<br>SEE YOU IN 2027. MAYBE.</p>
     </section>
   </main>
-  <div class="nav"><button id="prev" aria-label="Previous slide"></button><button id="next" aria-label="Next slide"></button></div>
   <div class="footer"><div class="progress" id="progress"></div><div class="count" id="count">01 / 14</div></div>
 </div>
 <script>
 const slides=[...document.querySelectorAll('.slide')], progress=document.getElementById('progress'), count=document.getElementById('count');
-let current=0,startX=0,startY=0;
-slides.forEach((_,i)=>{const el=document.createElement('i');progress.appendChild(el)});
-function show(n){
-  const next=Math.max(0,Math.min(slides.length-1,n));
-  if(next===current)return;
-  slides[current].classList.remove('active'); slides[current].classList.toggle('exit-left',next>current);
-  current=next; slides.forEach((s,i)=>{s.classList.toggle('active',i===current);if(i!==current)s.classList.remove('exit-left')});
+slides.forEach((slide,i)=>{const el=document.createElement('i');el.addEventListener('click',()=>slides[i].scrollIntoView({behavior:'smooth'}));progress.appendChild(el)});
+let current=0;
+function update(){
+  const marker=window.innerHeight*.48;
+  let best=0,dist=Infinity;
+  slides.forEach((s,i)=>{const r=s.getBoundingClientRect();const d=Math.abs((r.top+r.bottom)/2-marker);if(d<dist){dist=d;best=i}});
+  current=best;
   [...progress.children].forEach((p,i)=>p.classList.toggle('on',i<=current));
   count.textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
 }
-[...progress.children].forEach((p,i)=>p.addEventListener('click',()=>show(i)));
-document.getElementById('next').onclick=()=>show(current+1);
-document.getElementById('prev').onclick=()=>show(current-1);
-document.getElementById('restart').onclick=()=>show(0);
-document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')show(current+1);if(e.key==='ArrowLeft')show(current-1)});
-document.addEventListener('touchstart',e=>{startX=e.changedTouches[0].screenX;startY=e.changedTouches[0].screenY},{passive:true});
-document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-startX,dy=e.changedTouches[0].screenY-startY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))show(current+(dx<0?1:-1))},{passive:true});
-[...progress.children].forEach((p,i)=>p.classList.toggle('on',i===0));
-document.getElementById('sound').onclick=()=>{alert('Sound is off in this first build. The experience is designed to work silently on mobile.');};
+let ticking=false;
+window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(()=>{update();ticking=false});ticking=true}},{passive:true});
+document.getElementById('restart').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+document.getElementById('sound').onclick=()=>{alert('Sound is off in this build. The experience is designed to work silently on mobile.');};
+update();
 </script>
 </body></html>
